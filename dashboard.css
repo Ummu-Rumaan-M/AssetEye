@@ -1,0 +1,323 @@
+:root {
+    --ae-bg-1: #0b1220;
+    --ae-bg-2: #141c2f;
+    --ae-card: rgba(255, 255, 255, 0.94);
+    --ae-border: rgba(255, 255, 255, 0.12);
+    --ae-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    --ae-accent: #ffc107;
+    --ae-radius: 14px;
+}
+
+body.dashboard-bg {
+    min-height: 100vh;
+    background: radial-gradient(1200px 600px at 10% 0%, rgba(255, 193, 7, 0.16), transparent 60%),
+        radial-gradient(1000px 500px at 90% 10%, rgba(13, 110, 253, 0.16), transparent 55%),
+        linear-gradient(180deg, var(--ae-bg-1), var(--ae-bg-2));
+    background-attachment: fixed;
+}
+
+/* Navbar */
+.navbar.ae-navbar {
+    background: rgba(0, 0, 0, 0.6) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.navbar.ae-navbar .navbar-brand {
+    letter-spacing: 0.5px;
+    font-size: 1.2rem;
+}
+
+/* Cards */
+.card.ae-card {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--ae-card);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18), 0 1.5px 6px rgba(0, 0, 0, 0.08);
+    border-radius: var(--ae-radius);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card.ae-card:hover {
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Make tables look nicer */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: rgba(20, 28, 47, 0.06);
+    border-bottom: 2px solid rgba(20, 28, 47, 0.12);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #495057;
+    padding: 0.65rem 0.75rem;
+}
+
+.table tbody td {
+    vertical-align: middle;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.9rem;
+}
+
+.table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.table tbody tr:hover {
+    background: rgba(255, 193, 7, 0.08);
+}
+
+.table code {
+    background: rgba(20, 28, 47, 0.06);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+}
+
+/* Badges */
+.badge {
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* Buttons */
+.btn-warning {
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-sm {
+    border-radius: 6px;
+}
+
+/* Section headers inside cards */
+.ae-section-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #1a1a2e;
+}
+
+/* Summary stat cards (admin maintenance) */
+.ae-stat-card {
+    border: 1px solid rgba(20, 28, 47, 0.08);
+    border-radius: 12px;
+    padding: 1.1rem;
+    background: linear-gradient(135deg, #ffffff, #f8f9fa);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ae-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.ae-stat-card .stat-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #6c757d;
+    margin-bottom: 0.25rem;
+}
+
+.ae-stat-card .stat-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Make dashboard headings readable on dark bg */
+.dashboard-text {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.dashboard-subtext {
+    color: rgba(255, 255, 255, 0.68);
+}
+
+/* Form controls inside cards */
+.card.ae-card .form-control,
+.card.ae-card .form-select {
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card.ae-card .form-control:focus,
+.card.ae-card .form-select:focus {
+    border-color: var(--ae-accent);
+    box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.18);
+}
+
+/* Alerts inside cards */
+.card.ae-card .alert {
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+/* Modal polish */
+.modal-content {
+    border-radius: var(--ae-radius);
+    border: none;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Scrollbar (webkit) */
+body.dashboard-bg::-webkit-scrollbar {
+    width: 8px;
+}
+
+body.dashboard-bg::-webkit-scrollbar-track {
+    background: var(--ae-bg-1);
+}
+
+body.dashboard-bg::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+
+body.dashboard-bg::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* ==================== Sidebar Layout ==================== */
+.ae-layout {
+    display: flex;
+    min-height: calc(100vh - 56px);
+}
+
+/* Sidebar */
+.ae-sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.25rem 0;
+    overflow-y: auto;
+}
+
+.ae-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ae-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.7rem 1.25rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.ae-nav-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    border-left-color: rgba(255, 193, 7, 0.4);
+}
+
+.ae-nav-link.active {
+    color: #fff;
+    background: rgba(255, 193, 7, 0.12);
+    border-left-color: var(--ae-accent);
+    font-weight: 600;
+}
+
+.ae-nav-link i {
+    font-size: 1.1rem;
+    width: 22px;
+    text-align: center;
+}
+
+/* Main content area */
+.ae-main {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    min-width: 0;
+}
+
+/* Sidebar overlay for mobile */
+.ae-sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1039;
+}
+
+.ae-sidebar-overlay.show {
+    display: block;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .card.ae-card {
+        border-radius: 10px;
+        padding: 1rem !important;
+    }
+
+    .ae-stat-card .stat-value {
+        font-size: 1.3rem;
+    }
+}
+
+/* Sidebar responsive: collapse on < lg */
+@media (max-width: 991.98px) {
+    .ae-sidebar {
+        position: fixed;
+        top: 56px;
+        left: -260px;
+        bottom: 0;
+        z-index: 1040;
+        transition: left 0.3s ease;
+    }
+
+    .ae-sidebar.open {
+        left: 0;
+    }
+
+    .ae-main {
+        padding: 1rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .ae-sidebar {
+        position: sticky;
+        top: 56px;
+        height: calc(100vh - 56px);
+    }
+}

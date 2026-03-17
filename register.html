@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register | AssetEye</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body class="auth-bg">
+
+<div class="container min-vh-100 d-flex align-items-center">
+    <div class="col-12 col-sm-10 col-md-6 col-lg-4 mx-auto">
+        <div class="card p-4 shadow auth-card">
+            <h3 class="text-center">Register</h3>
+
+            <form id="registerForm" autocomplete="off">
+            <!-- Hidden dummy fields to absorb browser autofill -->
+            <input type="text" name="dummy_user" style="display:none" tabindex="-1" />
+            <input type="password" name="dummy_pass" style="display:none" tabindex="-1" />
+
+            <select id="role" class="form-select mb-3" onchange="toggleCode()" autocomplete="off">
+                <option value="">Select Role</option>
+                <option value="citizen">Citizen</option>
+                <option value="worker">Maintenance Worker</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <input type="text" id="username" class="form-control mb-3" placeholder="Username" autocomplete="one-time-code" readonly onfocus="this.removeAttribute('readonly')">
+            <input type="email" id="email" class="form-control mb-3" placeholder="Email" autocomplete="one-time-code" readonly onfocus="this.removeAttribute('readonly')">
+            <input type="password" id="password" class="form-control mb-3" placeholder="Password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')">
+
+            <input type="text" id="accessCode" class="form-control mb-3 d-none" placeholder="Access Code" autocomplete="off">
+
+            <button class="btn btn-warning w-100" type="button" onclick="register()">Register</button>
+            </form>
+
+            <div id="message" class="mt-3"></div>
+
+            <p class="text-center mt-3 mb-0">
+                Already registered? <a href="login.html">Login</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+const API_ORIGIN = (location.origin && location.origin !== "null") ? location.origin : "http://localhost:5000";
+const API = API_ORIGIN + "/api/auth";
+
+function setMessage(text, type) {
+    const messageEl = document.getElementById("message");
+    messageEl.innerHTML = "";
+
+    const alertEl = document.createElement("div");
+    alertEl.className = `alert alert-${type} mb-0`;
+    alertEl.setAttribute("role", "alert");
+    alertEl.textContent = text;
+
+    messageEl.appendChild(alertEl);
+}
+
+function toggleCode() {
+    const role = document.getElementById("role").value;
+    const code = document.getElementById("accessCode");
+
+    // Citizen: only username/password
+    if (role === "citizen" || role === "") {
+        code.classList.add("d-none");
+        code.value = "";
+        code.placeholder = "Access Code";
+        return;
+    }
+
+    // Worker/Admin: show access code
+    code.classList.remove("d-none");
+    if (role === "worker") code.placeholder = "Access Code";
+    if (role === "admin") code.placeholder = "Access Code";
+}
+
+function register() {
+    const roleEl = document.getElementById("role");
+    const usernameEl = document.getElementById("username");
+    const emailEl = document.getElementById("email");
+    const passwordEl = document.getElementById("password");
+    const accessCodeEl = document.getElementById("accessCode");
+
+    const payload = {
+        role: roleEl.value,
+        username: usernameEl.value.trim(),
+        email: emailEl.value.trim(),
+        password: passwordEl.value,
+        accessCode: accessCodeEl.value.trim()
+    };
+
+    if (!payload.role || !payload.username || !payload.email || !payload.password) {
+        setMessage("Please select a role and enter username + email + password.", "danger");
+        return;
+    }
+
+    if ((payload.role === "worker" || payload.role === "admin") && !payload.accessCode) {
+        setMessage("Access code is required for this role.", "danger");
+        return;
+    }
+
+    fetch(API + "/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    })
+    .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        return { ok: res.ok, data };
+    })
+    .then(({ ok, data }) => {
+        if (!ok) {
+            setMessage(data.message || "Registration failed", "danger");
+            return;
+        }
+
+        setMessage("Registered successfully", "success");
+        // optional: clear form
+        usernameEl.value = "";
+        emailEl.value = "";
+        passwordEl.value = "";
+        accessCodeEl.value = "";
+        roleEl.value = "";
+        toggleCode();
+    })
+    .catch(() => setMessage("Cannot connect to server. Please start backend and try again.", "danger"));
+}
+</script>
+
+</body>
+</html>
